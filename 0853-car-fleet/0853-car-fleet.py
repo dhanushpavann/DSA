@@ -1,10 +1,14 @@
 class Solution:
-    def carFleet(self, target: int, position: list[int], speed: list[int]) -> int:
-        cars = [[p,s] for p,s in zip(position,speed)]
-        st = []
+    def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:
+        cars = sorted(zip(position, speed))
+        stack = []
 
-        for p,s in sorted(cars)[::-1]:
-            t_t = (target - p)/s
-            if not st or t_t > st[-1]:
-                st.append(t_t)
-        return len(st)
+        for pos, spd in cars:
+            time = (target - pos) / spd
+
+            while stack and stack[-1] <= time:
+                stack.pop()
+
+            stack.append(time)
+
+        return len(stack)
